@@ -26,6 +26,10 @@ Skills live in `.agents/skills/`. Most are synced from a global source and are g
 
 ## Documentation discipline
 
+- Use the [GitHub development workflow](docs/development/github-development-workflow.md)
+  for issue intake and readiness. A readiness label does not authorize automatic
+  execution; retain agreed scope and all verification gates below.
+
 - Update the relevant implementation plan whenever behavior, scope, verification evidence, or a known limitation changes.
 - Update `UsageProbe/README.md` and `docs/development/operating-notes.md` when a native-app change affects user-visible behavior or operating instructions.
 - Use `.agents/skills/preparing-evidence-rich-prs` and `docs/development/evidence-rich-pull-requests.md` when preparing or updating a pull request.

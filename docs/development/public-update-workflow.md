@@ -132,6 +132,19 @@ swift test
 cd ..
 ```
 
+## GitHub checks and manual acceptance
+
+Follow the [GitHub development workflow](github-development-workflow.md) for
+issue intake, readiness, and run inspection. Once deployed, `Swift checks` runs
+on PRs targeting `main`, pushes to `main`, and manual dispatch: PR diff hygiene,
+`swift build`, and `swift test` on macOS 26, with a read-only token.
+
+Hosted SwiftPM checks do not replace the required production-Swift `xcodebuild`
+or signed-app visual, permission, accessibility, and interaction acceptance.
+A clean checkout omits the artwork catalog; artwork checks may skip and signed
+packaging needs assets supplied separately. Keep unverified states explicit.
+Do not require this check in branch protection until it passes on a real PR.
+
 ## Push a feature branch and open a pull request
 
 ```sh

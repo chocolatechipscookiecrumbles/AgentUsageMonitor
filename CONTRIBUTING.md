@@ -5,6 +5,10 @@ URLs, account identifiers, private file paths, prompts, responses, private sourc
 code, and raw session or diagnostic records. Use GitHub private vulnerability
 reporting for security or privacy vulnerabilities.
 
+Use the [GitHub development workflow](docs/development/github-development-workflow.md)
+for issue readiness, local verification, and CI acceptance. GitHub Issues is the
+work intake; the product planning board indexes plans and evidence.
+
 Please agree on scope in an issue before starting an implementation pull request.
 Unsolicited implementation pull requests may be closed when the direction,
 privacy boundary, or verification plan has not been agreed first.

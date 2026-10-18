@@ -1,0 +1,40 @@
+name: Feature request
+description: Propose an improvement with a clear problem and acceptance criteria
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem without credentials, callback URLs, account identifiers,
+        private paths, prompts, responses, private source code, raw provider output,
+        session logs, or unredacted diagnostics.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Who is affected, and what is difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe what should become possible and any scope boundaries.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable results that would show the improvement works.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I removed credentials, callback URLs, account identifiers, private paths, prompts, responses, private source code, and raw session or diagnostic records.
+          required: true
