@@ -90,7 +90,7 @@ and unexercised states in the implementation plan and PR evidence.
 
 ## Rollout and rollback
 
-This setup is prepared locally and awaits its first hosted run. New-issue intake
+This setup is prepared on a feature branch and awaits its first hosted run. New-issue intake
 activates when the workflow reaches the default branch; existing issues need
 separate maintainer backfill. Inspect the first real PR's diff/build/test steps,
 and one real newly opened issue after merge. Do not create a junk public issue
