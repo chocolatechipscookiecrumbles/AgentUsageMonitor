@@ -1,0 +1,37 @@
+name: Task
+description: Scope one maintenance, documentation or release deliverable
+title: "[Task] "
+labels: [task]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Omit credentials, private paths, account details,
+        prompts, source data, raw logs and signing output. Use private vulnerability
+        reporting for security or privacy issues.
+  - type: textarea
+    id: deliverable
+    attributes:
+      label: Deliverable and scope
+      description: What will change, for whom, and what can wait?
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Parent and dependencies
+      description: Link related issues or name a blocker and the next action.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance and verification
+      description: What observable result proves completion? Include any post-merge owner and environment.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I removed sensitive information and raw records.
+          required: true

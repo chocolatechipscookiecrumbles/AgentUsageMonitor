@@ -1,6 +1,6 @@
 # Product Planning Board
 
-This is the centralized index for planned implementation, bug fixes, release gates, and historical plans. Update this board whenever an item's scope, status, next action, or source plan changes. Detailed requirements and verification evidence remain in the linked plan files.
+[GitHub Issues](https://github.com/chocolatechipscookiecrumbles/AgentUsageMonitor/issues) tracks active work. This is the centralized index for planned implementation, bug fixes, release gates, and historical plans. Update this board whenever an item's scope, status, next action, or source plan changes. Detailed requirements and verification evidence remain in the linked plan files.
 
 Status vocabulary:
 
@@ -92,6 +92,7 @@ This table carries the required outcome and acceptance boundary for every number
 
 | Item | Status | Next action | Primary links |
 | --- | --- | --- | --- |
+| GitHub development workflow | **Verification** | Awaiting manual PR and hosted acceptance. Verify Swift checks, issue intake and the next published download separately. Configure branch checks only after a successful PR run. | [developer workflow](../development/github-development-workflow.md), [implementation plan](../superpowers/plans/2026-10-18-github-development-workflow.md) |
 | Native-menu repair signed-app acceptance | **Closed** | The signed connected/scheduled row and original pointer/scroll regression are accepted. Keep the unmanufactured conditional states recorded as limitations, not inferred coverage. | [repair Task 4](../superpowers/plans/2026-07-14-native-menu-refresh-row.md#task-4-perform-signed-native-menu-visual-and-interaction-acceptance) |
 | Seven-calendar-day Codex reliability observation | **Closed** | The period ran and passed during ordinary daily use, recorded after the fact on 2026-07-29; the Codex adapter is promoted for personal use and is no longer experimental. The evidence is the user's direct report, **not** exported figures: the per-outcome counts, cadence, overlap, and forecast-versus-reset comparisons were never captured while the window was open and cannot be reconstructed, so no number may be cited for this period. A future window should bracket itself with **Diagnostics → Copy Report**. | [reliability Task 5 result](../superpowers/plans/2026-07-13-codex-reliability-hardening.md#task-5-run-and-review-the-one-week-hardening-period) |
 | Notification permission/persistence/natural-event acceptance | **Verification** | Exercise real permission and natural warning paths without manufacturing quota consumption. | [notification plan](../superpowers/plans/2026-07-13-notification-settings.md), [interruption manual matrix](../superpowers/plans/2026-07-14-disconnection-notification-backoff.md#task-5-verify-notification-restraint-and-recovery-manually) |

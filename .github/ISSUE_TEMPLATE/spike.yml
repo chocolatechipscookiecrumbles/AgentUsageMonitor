@@ -1,0 +1,39 @@
+name: Research spike
+description: Time-box an investigation that ends in a decision
+title: "[Research] "
+labels: [spike]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep this public discussion free of credentials, personal details,
+        private paths, prompts, source data and raw logs. Report security and
+        privacy vulnerabilities privately.
+  - type: textarea
+    id: decision
+    attributes:
+      label: Question and decision
+      description: Which decision depends on this answer? Include options and constraints.
+    validations:
+      required: true
+  - type: input
+    id: limit
+    attributes:
+      label: Proposed time limit
+      placeholder: "One afternoon"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence needed to decide
+      description: Identify a safe probe, stopping condition and expected follow-up.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I removed sensitive information and raw records.
+          required: true

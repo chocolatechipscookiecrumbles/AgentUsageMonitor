@@ -1,0 +1,22 @@
+name: Issue intake
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Add intake label
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          echo '{"labels":["needs-triage"]}' |
+            gh api --method POST "repos/$GH_REPO/issues/$ISSUE_NUMBER/labels" --input - --silent
