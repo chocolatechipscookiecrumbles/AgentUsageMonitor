@@ -1,3 +1,10 @@
+> **For new versions, follow the [current release checklist](release-checklist.md).**
+> The rest of this page preserves historical evidence and examples for
+> 0.0.1 and 0.1.0. Its fixed version numbers, bridge layout, unsigned
+> distribution path and direct publishing commands are obsolete.
+> [v0.1.0](https://github.com/chocolatechipscookiecrumbles/AgentUsageMonitor/releases/tag/v0.1.0)
+> was published on October 10, 2026.
+
 # Shipping your first macOS release on GitHub
 
 A practical, project-specific walkthrough for cutting the first downloadable

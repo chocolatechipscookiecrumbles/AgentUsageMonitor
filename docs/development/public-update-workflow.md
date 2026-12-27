@@ -136,8 +136,8 @@ cd ..
 
 Follow the [GitHub development workflow](github-development-workflow.md) for
 issue intake, readiness, and run inspection. Once deployed, `Swift checks` runs
-on PRs targeting `main`, pushes to `main`, and manual dispatch: PR diff hygiene,
-`swift build`, and `swift test` on macOS 26, with a read-only token.
+on all PRs, pushes to `main` and manual dispatch. It checks the PR diff,
+release metadata, `swift build` and `swift test` on macOS 26 with a read-only token.
 
 Hosted SwiftPM checks do not replace the required production-Swift `xcodebuild`
 or signed-app visual, permission, accessibility, and interaction acceptance.
@@ -171,17 +171,18 @@ before merging or deleting any layer.
 ```sh
 git switch main
 git pull --ff-only
-git branch -d fix/short-description
-git push origin --delete fix/short-description
+git fetch origin --prune
+git merge-base --is-ancestor origin/fix/short-description origin/main
+git log --no-merges --cherry-pick --right-only --oneline origin/main...origin/fix/short-description
 ```
 
-Confirm the merged result is present on `main` before deleting a stacked or
-squash-merged branch. The evidence-rich PR guide documents the required ancestry
+Stop if ancestry fails, unique patches remain or another PR targets this branch.
+Check the GitHub comparison before deleting any branch. The evidence-rich PR guide documents the required ancestry
 and patch-equivalence checks.
 
 Create release branches, tags, release notes, and signed artifacts only from the
 public repository's reviewed `main`. Follow
-[Releasing on GitHub](releasing-on-github.md); never promote release history from
+[the release checklist](release-checklist.md); never promote release history from
 the private archive.
 
 ## Confidential work is an exception

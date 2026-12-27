@@ -17,4 +17,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
-        run: gh issue edit "$ISSUE_NUMBER" --add-label needs-triage
+        run: |
+          echo '{"labels":["needs-triage"]}' |
+            gh api --method POST "repos/$GH_REPO/issues/$ISSUE_NUMBER/labels" --input - --silent

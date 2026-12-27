@@ -12,6 +12,11 @@ Branch creation, commit identity, pre-push privacy checks, public/private promot
 and history-rewrite incident response follow the
 [public update workflow](public-update-workflow.md).
 
+For solo review, use the [maintainer workflow](github-development-workflow.md#review-and-merge).
+Record the reviewed revision and failure case. Use `Related to #N` for partial
+work, stacked children or outstanding live checks. Only use `Closes #N` when
+a merge into `main` finishes acceptance.
+
 ## Contents
 
 - [The development loop](#the-development-loop)

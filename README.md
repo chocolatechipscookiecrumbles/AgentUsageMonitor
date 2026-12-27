@@ -9,14 +9,11 @@ optional quota alerts. It reads sessions you already have on your machine. It ne
 asks for a password, and no prompt, response, or file content ever leaves your Mac.
 
 `macOS 14+` · `Swift 6` · `menu-bar only (no Dock icon)` · `MIT licensed` ·
-`version 0.0.1`
+[Download the latest release](https://github.com/chocolatechipscookiecrumbles/AgentUsageMonitor/releases/latest)
 
-> **Naming:** the project and local clone name are now **AgentUsageMonitor**. The
-> published 0.0.1 app displays **Agent Monitor** and is distributed as
-> `AgentUsageMonitor-0.0.1.dmg`, containing `AgentUsageMonitor.app`. The public
-> repository is **AgentUsageMonitor**. Internal compatibility names such as the
-> Swift target, source directory, bundle identifier, and Application Support
-> directory remain `CodexUsageMonitor`.
+The app displays **Agent Monitor**. The download contains `AgentUsageMonitor.app`.
+The executable, bundle identity and local data directory retain the original
+`CodexUsageMonitor` name for compatibility.
 
 ---
 
@@ -53,43 +50,42 @@ asks for a password, and no prompt, response, or file content ever leaves your M
 
 ### Download
 
-1. Grab `AgentUsageMonitor-0.0.1.dmg` from the
-   [latest release](https://github.com/chocolatechipscookiecrumbles/AgentUsageMonitor/releases/latest).
-2. Open the disk image and move **AgentUsageMonitor.app** to `/Applications`.
-3. Launch it. **It lives in the menu bar** — there is no Dock icon and no window on
-   first launch. Look at the right end of the menu bar.
+1. Open the [latest release](https://github.com/chocolatechipscookiecrumbles/AgentUsageMonitor/releases/latest).
+   Read its requirements, privacy caveats and known limitations. Download
+   `AgentUsageMonitor-<version>.dmg` under Assets. The source archives contain code only.
+2. If the release includes a matching `.dmg.sha256`, download both to the same
+   folder and run `shasum -a 256 -c AgentUsageMonitor-<version>.dmg.sha256` there,
+   replacing `<version>` with the release number. Stop if verification fails.
+3. Open the DMG, move **AgentUsageMonitor.app** to Applications and launch it.
+   Look for the menu-bar icon. There is no Dock icon.
+4. On a fresh install, choose **Connect** separately for each provider you want
+   to monitor. Dismissing the tour leaves both disconnected.
 
-The planned first-launch connection policy will start both providers app-locally
-disconnected and require separate, explicit Connect actions for Codex and Claude,
-even when their CLIs already have sessions. Version 0.0.1 does not yet enforce that
-consent boundary consistently.
-
-The published 0.0.1 download is signed with an Apple **Developer ID** certificate,
-notarized, and stapled. On 2026-07-31 the uploaded disk image was downloaded again,
-accepted by Gatekeeper, launched, and observed working as intended.
+See the [0.1.0 notes](docs/release-notes/0.1.0.md) for the changes since 0.0.1.
+Report installation problems through the [issue forms](https://github.com/chocolatechipscookiecrumbles/AgentUsageMonitor/issues/new/choose)
+or follow the [security policy](SECURITY.md) for sensitive reports.
 
 ### Build from source
 
+Use macOS and a Swift 6.2 or newer toolchain. **Tests require full Xcode**
+with its developer directory selected. Command Line Tools alone can leave
+`swift test` unable to import XCTest. Check `xcode-select -p` and
+`xcodebuild -version`. For a standard Xcode install, select it for this shell
+with `export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`.
+
 ```sh
 git clone https://github.com/chocolatechipscookiecrumbles/AgentUsageMonitor.git
-cd "AgentUsageMonitor/CodexUsageMonitor"
-
-swift build          # compile
-swift test           # run the test suite
-
-./Scripts/build-app.sh                    # bundle + sign the .app
-./Scripts/verify-signed-app-resources.sh  # confirm the signed asset catalog
+cd AgentUsageMonitor/CodexUsageMonitor
+swift build
+swift test
 ```
 
-`build-app.sh` produces `.build/CodexUsageMonitor.app`. It builds `-c release`,
-compiles the asset catalog, builds the bundle `.icns`, and signs the app's single
-executable. Without a Developer ID certificate it falls back to
-ad-hoc signing and warns you — fine for local use, but see
-[Known limitations](#known-limitations) for the Keychain-prompt consequence.
-
-> **Note:** design and binary assets are not tracked in this repository, so a fresh
-> clone can `swift build` but cannot run `build-app.sh` until
-> `CodexUsageMonitor/Resources/Assets.xcassets` is supplied separately.
+The public checkout omits `Resources/Assets.xcassets`. Artwork tests may skip.
+Bundling requires that catalog, including the app icon and provider images.
+If you have those assets, run `./Scripts/build-app.sh` followed by
+`./Scripts/verify-signed-app-resources.sh`. The resulting
+`.build/CodexUsageMonitor.app` may use ad-hoc signing for local development.
+Use the published DMG for installation.
 
 ## Requirements
 
@@ -109,7 +105,7 @@ work.
 | Provider | Source | What is read | Refresh floor | Leaves your machine |
 |---|---|---|---|---|
 | **OpenAI Codex** | Local Codex CLI app-server | Five-hour and weekly quota, reset times, plan | Full range (as fast as 30s in Automatic) | No |
-| **Claude Code** | fresh statusLine snapshot → OAuth credential → best local cache | Five-hour and weekly quota, reset times, plan, extra-usage amount | Never faster than 5 minutes | No |
+| **Claude Code** | fresh statusLine snapshot → OAuth credential → best local cache | Five-hour and weekly quota, reset times, plan, extra-usage amount | Never faster than 5 minutes | Live fallback sends an authenticated request to Anthropic |
 | **Token Monitor** (both) | Codex and Claude Code's own local record files | Token counts, models, timestamps | Filesystem events, incremental | No |
 | GitHub Copilot | — | **Not supported** — no personal-quota API has been verified | — | — |
 | OpenCode | — | **Not supported** — reports connected providers, not a personal quota | — | — |
@@ -136,7 +132,8 @@ signs you out of a provider tool, and never sends a prompt.
 
 ### Popover
 
-Click the menu-bar item for a per-provider panel:
+Click the menu-bar item for a per-provider panel. Tall content scrolls while
+the tabs and footer stay in place.
 
 - **Provider tabs** — Codex and Claude are always available, each with its own
   glyph, so a disconnected provider can show setup or recovery guidance.
@@ -231,7 +228,7 @@ Six destinations, reachable with `⌘,`:
   exported, or transmitted.** The Token Monitor reads each bounded JSONL record
   into memory, selectively decodes only usage, model, timestamp, and opaque
   reconciliation fields, then discards the raw bytes.
-- **Nothing is uploaded. There is no analytics or telemetry.**
+- **No analytics or telemetry.** Live quota checks can contact the provider.
 - **Codex** is read from your local Codex CLI's app-server. Choosing "Codex CLI
   sign-in" opens Terminal only when you ask it to. The app never reads `auth.json`,
   tokens, email, or raw provider output.
@@ -242,7 +239,7 @@ Six destinations, reachable with `⌘,`:
 - **Notifications** require macOS notification permission, requested when you enable
   quota alerts.
 
-Everything the app writes lives in `~/Library/Application Support/CodexUsageMonitor`:
+The app keeps these local records in `~/Library/Application Support/CodexUsageMonitor`:
 
 | File | Contents | Retention |
 |---|---|---|
@@ -288,15 +285,13 @@ caveat.
 
 ## Roadmap
 
-Status comes from the [product planning board](docs/product/planning-board.md),
-which is the authoritative queue. Nothing below is a delivery promise.
+Track active work in [GitHub Issues](https://github.com/chocolatechipscookiecrumbles/AgentUsageMonitor/issues).
+The [planning board](docs/product/planning-board.md) indexes longer-term plans and acceptance evidence.
 
 ### Next
 
 - [ ] **Claude Keychain and passive-capture acceptance** — finish signed-app
-      relaunch, lock/sleep, prompt, disconnect, and UI evidence before release approval.
-- [ ] **Popover height** — the tallest Token Monitor state clips on smaller
-      displays. Candidate fixes are recorded and none is chosen yet.
+      relaunch, lock/sleep, prompt, disconnect and UI evidence.
 - [ ] **Editable keyboard shortcuts** — the four popover commands are currently
       fixed.
 
@@ -329,8 +324,7 @@ which is the authoritative queue. Nothing below is a delivery promise.
 ### Distribution
 
 - [ ] **Sparkle auto-update** with an appcast.
-- [ ] **A `.dmg`** with a drag-to-Applications window.
-- [ ] **Automated releases** — a GitHub Actions workflow on `v*` tags.
+- [x] **DMG distribution** through GitHub Releases. The maintainer controls signing and publication.
 
 ### Deferred by decision
 
@@ -341,27 +335,12 @@ explicit direction.
 
 ## Known limitations
 
-- **The popover can outgrow a small screen.** With the Token Monitor at its tallest,
-  the Codex tab measures about 915 points against roughly 775 usable at 1280×800.
-  It does not scroll, by design. Turn off sections you do not need in
-  **Settings → Agents → Token Monitor**; hiding the chart saves ~125 points and
-  hiding the card entirely returns the tab to ~548.
 - **GitHub Copilot is absent, not broken.** No personal-quota API has been verified.
 - **Claude's weekly window is shared** with Claude chat, not Claude Code alone.
 - **Keyboard shortcuts are not editable yet.** The four assignments are listed in
   **General**.
-- **Codex Token Monitor may show no local usage.** This was observed in the
-  published release even though Codex had been used locally. The discovery,
-  permission, record-schema, and reconciliation paths have not yet been isolated,
-  so no cause or workaround is claimed.
-- **Claude's replacement flow is not release-accepted.** This feature branch
-  still requires the user's signed-app capture, relaunch, locked-Mac, Keychain,
-  disconnect, and UI behavior matrix before release approval.
-- **First-launch connection consent is not explicit enough.** A future connection
-  change will deliberately start both providers app-locally disconnected on a fresh
-  installation and require separate Connect actions before quota collection. It
-  must not silently adopt an existing CLI session or let one provider's action
-  alter the other.
+- **Claude readings can go stale between sessions.** If silent Keychain access
+  stops working, try **Reconnect Claude** in **Settings → Agents → Claude**.
 - **No Dock icon.** It is an `LSUIElement` app; the menu bar is the whole surface.
 - **Ad-hoc source builds re-prompt for the Keychain.** An ad-hoc signature's
   designated requirement is pinned to the binary's hash and changes on every build,
@@ -377,11 +356,11 @@ No. The app has no account and no key of its own. It reads sessions the Codex CL
 and Claude Code already created.
 
 **Does it use my quota to check my quota?**
-No. Codex reads a local app-server. Claude reads a usage endpoint that does not
-consume quota. The Token Monitor reads files already on disk.
+Automatic checks read usage data. A manual Claude **Force Read** invokes
+`/usage` and may consume tokens.
 
 **Where did the window go after launch?**
-There isn't one. Look at the right end of the menu bar.
+After the first-run tour, open the app from the menu bar.
 
 **Why is Claude's refresh slower than Codex's?**
 Claude reads over the network, so its automatic refresh is floored at 5 minutes to
@@ -426,6 +405,9 @@ menu update rules, and the testing policy — live in [AGENTS.md](AGENTS.md).
 
 ## Development
 
+Follow the [full Xcode prerequisites](#build-from-source) and the
+[issue and PR workflow](docs/development/github-development-workflow.md).
+
 ```sh
 cd CodexUsageMonitor
 swift build
@@ -434,8 +416,7 @@ swift test
 
 - `Scripts/build-app.sh` — bundle, compile assets, build the `.icns`, sign
   inside-out. Set `BUILD_CONFIGURATION=debug` for local iteration only.
-- `Scripts/verify-signed-app-resources.sh` — confirm the compiled asset catalog and
-  the bridge are actually inside the signed bundle.
+- `Scripts/verify-signed-app-resources.sh` — check the provider images in the compiled catalog.
 - `UsageProbe/` — the read-only research probe used to verify provider endpoints
   before any adapter was written. See its own README.
 
@@ -444,7 +425,7 @@ smallest deterministic regression test that fails against the old behavior and
 passes against the fix. Feature-presence and happy-path tests are deliberately not
 added. See [AGENTS.md](AGENTS.md#documentation-discipline).
 
-Releases follow [docs/development/releasing-on-github.md](docs/development/releasing-on-github.md),
+Releases follow [docs/development/release-checklist.md](docs/development/release-checklist.md),
 and pull requests follow the
 [evidence-rich PR contract](docs/development/evidence-rich-pull-requests.md).
 Before creating a branch or pushing a commit, follow the
@@ -455,10 +436,10 @@ identity, privacy review, secret scanning, and promotion rules.
 
 | Document | What it covers |
 |---|---|
-| [Product planning board](docs/product/planning-board.md) | Authoritative status of every feature, fix, and release gate |
+| [Product planning board](docs/product/planning-board.md) | Index of feature plans, fixes and release evidence |
 | [Product follow-ups](docs/product/follow-ups.md) | The detailed problem statements behind the board |
 | [Release notes](docs/release-notes/) | Per-version notes |
-| [Releasing on GitHub](docs/development/releasing-on-github.md) | Signing, notarization, tagging, publishing |
+| [Releasing on GitHub](docs/development/release-checklist.md) | Signing, notarization, tagging, publishing |
 | [Public update workflow](docs/development/public-update-workflow.md) | Public-first branches, commit identity, privacy gates, secret scanning, and incident response |
 | [Public-readiness record](docs/development/before-going-public.md) | Historical checklist and decisions behind the sanitized public repository |
 | [AGENTS.md](AGENTS.md) | Durable repository invariants and guardrails |

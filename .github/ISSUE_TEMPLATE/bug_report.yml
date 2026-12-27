@@ -15,7 +15,7 @@ body:
     attributes:
       label: App version and build
       description: Find these in Settings → Diagnostics.
-      placeholder: "0.0.1 (266)"
+      placeholder: "0.1.0 (330)"
     validations:
       required: true
   - type: input
@@ -75,6 +75,11 @@ body:
       description: Describe the visible result without pasting raw logs or private data.
     validations:
       required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact and workaround
+      description: What is blocked? Include frequency and a safe workaround if known.
   - type: checkboxes
     id: privacy
     attributes:

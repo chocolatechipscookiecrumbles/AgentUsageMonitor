@@ -8,7 +8,56 @@
 
 **Tech Stack:** GitHub Issues, GitHub Actions, hosted macOS 26, SwiftPM 6.2, bundled GitHub CLI, Markdown.
 
-## Global Constraints
+## Solo delivery update, 2026-12-26
+
+This section supersedes the original implementation snapshot below.
+The [maintainer guide](../../development/github-development-workflow.md) and
+[release checklist](../../development/release-checklist.md) describe the current proposal.
+
+- Public `main` and `v0.1.0` both pointed to `2e6ecfc`. The October CI
+  branch at `8371d18` was still unmerged. GitHub listed zero workflows,
+  zero open PRs and no open milestones. Projects were enabled, but no
+  account Project configuration was verified.
+- The active main rule blocked deletion and force pushes and required PRs
+  with zero approvals. It did not require checks or thread resolution.
+  Its allowed methods included merge, squash and rebase. Retain merge
+  commits for ancestry. Six old remote branch tips were already ancestors
+  of main. No branches were removed.
+- The two open bugs retained `needs-triage`. [#1](https://github.com/chocolatechipscookiecrumbles/AgentUsageMonitor/issues/1)
+  identifies the missing XCTest prerequisite addressed in the README.
+  [#2](https://github.com/chocolatechipscookiecrumbles/AgentUsageMonitor/issues/2)
+  needs signed-app contrast reproduction on the current version. No UI fix
+  or issue transition is included.
+- Reuse the October commits. Extend intake with task and time-boxed research
+  forms. Use the existing enhancement label for features. Replace the issue
+  edit command with an additive labels API call. Run the same read-only
+  Swift check on stacked PRs and validate version metadata. Keep signing,
+  notarization and publication manual. Verify the public download separately.
+- Before rollout, create the missing task, spike, parent and blocked labels.
+  The maintainer configures one Project, self-review, rules and release
+  settings separately. No automatic PR creation, merge or publication.
+- Pending hosted evidence includes the first PR and main runs, real issue
+  intake, Project transitions and the next release with a checksum.
+  The prior release predates checksum attachments. A matching digest
+  cannot establish signature, Gatekeeper, notarization or launch behavior.
+
+### Local verification for this update
+
+- `actionlint .github/workflows/*.yml` passed with actionlint 1.7.12.
+  A disposable check parsed the four forms and their privacy fields, checked
+  added relative Markdown links and shell syntax, and exercised intake using
+  a stub returning both success and failure. No public test issues were created.
+- `python3 scripts/check-release.py` passed with the full main SHA in
+  `BASE_SHA`. Running the checker against a clean `v0.1.0` checkout with
+  `--published v0.1.0` matched the public 2,452,324-byte disk image to GitHub's
+  SHA-256 digest. Disposable synthetic inputs rejected a nonnumeric build,
+  modified bytes and a mismatched checksum. No Apple or GUI checks ran.
+- Swift 6.2.4 could not load the sandbox profile for the package manifest.
+  With isolated cache and scratch directories, the build still exited 1
+  writing `output-file-map.json` in `ClaudeUsageBridgeCore.build` before
+  compilation. Tests did not run. The October pass below is historical.
+
+## Original October constraints
 
 - The user confirmed “Issue workflow and GitHub Actions”; autonomous implementation is outside this task.
 - Start from current public `main`; preserve unrelated local edits. Worktree `.worktrees/github-development-workflow`, branch `chore/github-development-workflow`, base `2e6ecfcbfa258b882652e19ed1e50be504df2a30` (fetched and checked through GitHub on 2026-10-18).
@@ -139,7 +188,7 @@ jobs:
 Local implementation evidence (2026-10-18):
 
 - Both workflow files match the approved YAML blocks byte for byte. Ruby `YAML.load_file` parsed both workflows and the feature form successfully (exit 0).
-- `/private/tmp/aum-actionlint-1.7.12/actionlint .github/workflows/swift-checks.yml .github/workflows/issue-triage.yml` exited 0 without diagnostics. The parent supplied this verified temporary official binary; no repository dependency was added. `shellcheck` is unavailable, so actionlint's optional ShellCheck analysis was not performed.
+- `actionlint .github/workflows/swift-checks.yml .github/workflows/issue-triage.yml` exited 0 without diagnostics. The parent supplied this verified temporary official binary; no repository dependency was added. `shellcheck` is unavailable, so actionlint's optional ShellCheck analysis was not performed.
 - Disposable Python assertions verified the `enhancement` form label, all three required textareas, and exact reuse of the bug form's privacy confirmation. Referenced readiness/type labels are documented; live existence is parent-owned evidence.
 - The intake command extracted from YAML passed `bash -n`. Under `bash --noprofile --norc -e -o pipefail`, a disposable `gh` stub observed exactly `issue edit 42 --add-label needs-triage`; success exited 0 and an injected failure exited 23 unchanged. No public test issue or network mutation was used.
 - A disposable Python link checker resolved all 11 added/new relative Markdown links; none added an anchor. `git diff --check` exited 0. Existing instruction and documentation content was preserved with small additive routes.

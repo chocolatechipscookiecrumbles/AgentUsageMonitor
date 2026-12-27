@@ -1,0 +1,24 @@
+name: Verify published download
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    name: Public DMG and checksum
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out the released revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Compare public bytes with release metadata
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: python3 scripts/check-release.py --published "$TAG"

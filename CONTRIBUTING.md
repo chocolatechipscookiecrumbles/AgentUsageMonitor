@@ -1,30 +1,46 @@
-# Contributing
+# Contributing to Agent Monitor
 
-Issues are welcome. Before opening one, remove credentials, authorization callback
-URLs, account identifiers, private file paths, prompts, responses, private source
-code, and raw session or diagnostic records. Use GitHub private vulnerability
-reporting for security or privacy vulnerabilities.
+## Start with an issue
 
-Use the [GitHub development workflow](docs/development/github-development-workflow.md)
-for issue readiness, local verification, and CI acceptance. GitHub Issues is the
-work intake; the product planning board indexes plans and evidence.
+[Choose a form](https://github.com/chocolatechipscookiecrumbles/AgentUsageMonitor/issues/new/choose)
+for a bug, feature, task or research question. Search existing issues first.
+Agree on scope, acceptance and a failure case with the maintainer before coding.
+Unsolicited implementation PRs may be closed. A single maintainer reviews changes.
 
-Please agree on scope in an issue before starting an implementation pull request.
-Unsolicited implementation pull requests may be closed when the direction,
-privacy boundary, or verification plan has not been agreed first.
+Keep credentials, callback URLs, account details, private paths, prompts, source
+data, screenshots with personal information and raw records out of issues and
+PRs. Follow [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 
-Automated coverage is added only for a reproducible defect: the smallest
-deterministic regression test that demonstrates the old failure and protects the
-fix. If that test is not feasible, document the manual regression boundary and
-why.
+## Build and check the change
 
-Pull requests must use the repository's evidence-rich template and follow
-[the evidence contract](docs/development/evidence-rich-pull-requests.md). Include
-only the approved scope, distinguish observed evidence from inference, and leave
-unexercised states marked unverified.
+Start a short branch from current public `main`, for example
+`fix/42/retain-selection`. Follow the [public update workflow](docs/development/public-update-workflow.md)
+for identity, privacy review and secret scanning. Use full Xcode with Swift 6.2+
+and [select its developer directory](README.md#build-from-source).
 
-All changes start from the public repository's current `main`. Before pushing a
-feature branch, follow the
-[public update workflow](docs/development/public-update-workflow.md): verify commit
-identity, inspect the exact public patch, scan new commits, and keep the historical
-private repository out of the branch graph.
+```sh
+git diff --check
+python3 scripts/check-release.py
+cd CodexUsageMonitor
+swift build
+swift test
+```
+
+Add automated coverage only for a reproduced defect. Show the smallest
+deterministic regression failing before and passing after, or explain why
+a manual check is necessary. Follow [AGENTS.md](AGENTS.md) for production
+builds, signed-app checks and documentation. Public clones omit artwork.
+
+## Submit and verify
+
+Use the [PR template](.github/pull_request_template.md) and
+[evidence guide](docs/development/evidence-rich-pull-requests.md).
+A short answer or “Not applicable” is fine. Keep incomplete changes in Draft.
+Use `Closes #42` only if merging to `main` satisfies every criterion.
+Otherwise write `Related to #42`, link the PR from the issue and name the
+remaining check. Keep sensitive evidence private.
+
+The maintainer opens agent-prepared PRs manually, reviews the latest revision,
+merges with a merge commit and checks `main`. See the
+[maintainer workflow](docs/development/github-development-workflow.md)
+for triage, CI and release verification.
