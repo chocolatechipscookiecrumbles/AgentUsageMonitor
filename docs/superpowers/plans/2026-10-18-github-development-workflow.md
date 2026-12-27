@@ -52,10 +52,14 @@ The [maintainer guide](../../development/github-development-workflow.md) and
   `--published v0.1.0` matched the public 2,452,324-byte disk image to GitHub's
   SHA-256 digest. Disposable synthetic inputs rejected a nonnumeric build,
   modified bytes and a mismatched checksum. No Apple or GUI checks ran.
-- Swift 6.2.4 could not load the sandbox profile for the package manifest.
-  With isolated cache and scratch directories, the build still exited 1
-  writing `output-file-map.json` in `ClaudeUsageBridgeCore.build` before
-  compilation. Tests did not run. The October pass below is historical.
+- The initial sandbox blocked SwiftPM manifest and output-map writes.
+  With normal Xcode directory access, Swift 6.2.4 `swift build` and
+  `swift test` both exited 0 on the December branch. XCTest reported 317 tests,
+  zero failures and one skip because the untracked menu artwork was absent.
+  `ClaudeOAuthCredential.swift` emitted deprecation warnings for
+  `SecKeychainGetUserInteractionAllowed` (113),
+  `SecKeychainSetUserInteractionAllowed` (114) and
+  `SecKeychainCopyDefault` (138). Charts logged a fixed mark dimension fallback.
 
 ## Original October constraints
 
